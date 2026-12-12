@@ -1,4 +1,5 @@
-﻿using FixFlow.Shared.Interfaces;
+﻿using FixFlow.Shared.Enums;
+using FixFlow.Shared.Interfaces;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -38,7 +39,7 @@ public class WorkOrder : IMustHaveTenant
     [ForeignKey("AssignedTechnicianId")]
     public User? AssignedTechnician { get; set; }
 
-    public byte[] RowVersion { get; set; } = null!;
+    public uint Version { get; set; }
 
     public ICollection<WorkOrderProduct> Products { get; set; } = [];
     public ICollection<WorkOrderAttachment> Attachments { get; set; } = [];
